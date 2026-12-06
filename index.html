@@ -1,170 +1,99 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="kk" class="notranslate" translate="no">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ERUDITE</title>
-  <link rel="stylesheet" href="style2.css" />
+  <style>
+    :root { --cyan: #38e8ff; --cyan-soft: #7ceeff; --cyan-glass: rgba(14, 165, 233, 0.14); --cyan-border: rgba(56, 232, 255, 0.4); --cyan-glow: rgba(56, 232, 255, 0.45); --soft-gold: #e6c87a; --soft-gold-border: rgba(230, 200, 122, 0.42); }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; font-family: sans-serif; }
+    body { background: radial-gradient(circle at 50% 45%, #061b3a 0%, #020611 85%); color: #e8f8ff; height: 100vh; width: 100vw; overflow: hidden; }
+    canvas#quantum-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    #architect-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); opacity: 0.42; z-index: 1; pointer-events: none; }
+    .screen { position: fixed; inset: 0; z-index: 10; display: none; flex-direction: column; align-items: center; justify-content: space-between; padding: 44px 20px 44px; }
+    .screen.active { display: flex; }
+    .holo-brand { font-size: 17px; letter-spacing: 8px; font-weight: 700; color: var(--cyan-soft); text-shadow: 0 0 18px var(--cyan-glow); cursor: pointer; z-index: 30; }
+    .portal-scanner { width: 230px; height: 230px; position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 30; }
+    .hex-ring { position: absolute; clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); background: var(--cyan-glass); pointer-events: none; }
+    .outer-hex { width: 100%; height: 100%; border: 1.5px solid var(--cyan-border); animation: rotateSlow 18s linear infinite; }
+    .inner-hex { width: 74%; height: 74%; border: 1px solid var(--soft-gold-border); animation: rotateReverse 12s linear infinite; }
+    .scan-beam { position: absolute; width: 85%; height: 2px; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); animation: scanVertical 3s ease-in-out infinite; pointer-events: none; }
+    .core-trigger { z-index: 35; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle, rgba(56, 232, 255, 0.32), rgba(14, 165, 233, 0.1)); border: 1.5px solid var(--cyan-border); box-shadow: 0 0 28px var(--cyan-glow); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #fff; cursor: pointer; }
+    .portal-quote { text-align: center; max-width: 340px; font-size: 14px; line-height: 1.5; color: #d6f7ff; text-shadow: 0 0 14px var(--cyan-glow); }
+    .hud-top, .hud-bottom { width: 100%; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
+    .hud-glyph, .laser-link { padding: 9px 14px; background: var(--cyan-glass); border: 1px solid var(--cyan-border); border-radius: 12px; font-size: 11px; letter-spacing: 1px; color: var(--cyan-soft); cursor: pointer; }
+    .quantum-web-container { position: relative; width: 94vw; height: 94vw; max-width: 460px; max-height: 460px; }
+    .central-hologram { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 82px; height: 82px; clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); background: linear-gradient(145deg, rgba(56, 232, 255, 0.25), rgba(230, 200, 122, 0.16)); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 800; color: #fff; z-index: 10; cursor: pointer; }
+    .hex-facet { position: absolute; transform: translate(-50%, -50%); width: 68px; height: 76px; clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); background: linear-gradient(145deg, rgba(56, 232, 255, 0.18), rgba(14, 165, 233, 0.08)); display: flex; align-items: center; justify-content: center; padding: 5px; text-align: center; cursor: pointer; z-index: 12; }
+    .hex-facet.soft-gold-tint { background: linear-gradient(145deg, rgba(230, 200, 122, 0.18), rgba(56, 232, 255, 0.12)); }
+    .facet-label { font-size: 8.5px; line-height: 1.15; font-weight: 600; color: #fff; }
+    .overlay-dimension { position: fixed; inset: 0; z-index: 40; background: rgba(2, 6, 17, 0.96); padding: 24px 18px 34px; display: none; flex-direction: column; overflow-y: auto; }
+    .overlay-dimension.open { display: flex; }
+    .dim-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--cyan-border); }
+    .dim-tag { font-size: 10px; letter-spacing: 2px; color: var(--soft-gold); }
+    .dim-title { font-size: 18px; color: var(--cyan-soft); }
+    .close-hex { width: 36px; height: 36px; border-radius: 50%; background: rgba(56, 232, 255, 0.18); color: var(--cyan-soft); display: flex; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; }
+    .vr-mentor-box { display: flex; align-items: center; gap: 12px; padding: 12px; margin-bottom: 14px; background: rgba(56, 232, 255, 0.12); border-left: 3px solid var(--cyan); border-radius: 8px; }
+    .vr-avatar-frame { width: 58px; height: 58px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid var(--cyan-border); overflow: hidden; background: #0b3a66; }
+    .vr-avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .vr-speech { font-size: 12.5px; line-height: 1.4; color: #dff9ff; }
+    .cyan-glass-card { background: var(--cyan-glass); border: 1px solid var(--cyan-border); border-radius: 14px; padding: 14px 16px; cursor: pointer; margin-bottom: 10px; }
+    .card-head { font-size: 14px; font-weight: 700; color: var(--cyan-soft); margin-bottom: 5px; }
+    .card-desc { font-size: 12px; color: #b8e6f5; line-height: 1.4; }
+    .cyan-input { width: 100%; padding: 10px 12px; background: rgba(4, 22, 48, 0.8); border: 1px solid var(--cyan-border); border-radius: 10px; color: #fff; font-size: 13px; }
+    .cyan-btn { padding: 10px 16px; background: rgba(56, 232, 255, 0.25); border: 1px solid var(--cyan-border); border-radius: 10px; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .ally-row { display: flex; gap: 8px; margin-top: 10px; }
+    .ally-list { margin-top: 10px; font-size: 12px; color: var(--soft-gold); }
+    .crystal-hologram { width: 90px; height: 90px; margin: 8px auto 14px; background: linear-gradient(135deg, var(--cyan-soft), var(--soft-gold)); clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); animation: rotateSlow 10s linear infinite; }
+    .passport-center { text-align: center; margin-bottom: 16px; }
+    .passport-num { font-size: 18px; font-weight: 800; letter-spacing: 3px; color: var(--soft-gold); }
+    .kordai-dome-visual { height: 110px; margin-bottom: 16px; border-radius: 16px; border: 1px solid var(--cyan-border); background: radial-gradient(circle at bottom, rgba(56, 232, 255, 0.25), transparent 75%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+    .dome-label { font-size: 11px; font-weight: 700; color: var(--cyan-soft); text-align: center; }
+    .fx-stage { height: 75px; margin: 8px 0 12px; border-radius: 12px; border: 1px solid var(--cyan-border); background: rgba(56, 232, 255, 0.12); display: flex; align-items: center; justify-content: center; padding: 0 12px; text-align: center; }
+    .fx-status-label { font-size: 11px; font-weight: 700; color: #fff; }
+    @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes rotateReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes scanVertical { 0%, 100% { top: 15%; } 50% { top: 85%; } }
+  </style>
 </head>
 <body>
-
   <canvas id="quantum-canvas"></canvas>
-
   <video id="architect-video" src="architect.mp4" autoplay loop muted playsinline></video>
   <audio id="space-audio" src="space8d.mp3" loop></audio>
 
   <section id="portal-screen" class="screen active">
     <div class="holo-brand" id="secret-admin-trigger">ERUDITE</div>
-
-    <div class="portal-scanner" onclick="enterUniverse()">
+    <div class="portal-scanner" id="portal-btn">
       <div class="hex-ring outer-hex"></div>
       <div class="hex-ring inner-hex"></div>
       <div class="scan-beam"></div>
       <div class="core-trigger">ПОРТАЛҒА<br>КІРУ</div>
     </div>
-
-    <div class="portal-quote">
-      «Есіңде болсын: бұл жай ғана тарих емес...<br>бұл — біздің болашағымыз!»
-    </div>
+    <div class="portal-quote">«Есіңде болсын: бұл жай ғана тарих емес...<br>бұл — біздің болашағымыз!»</div>
   </section>
 
   <section id="universe-screen" class="screen">
     <header class="hud-top">
-      <div class="hud-glyph" id="user-passport-badge" onclick="switchView('crystal-view')">BO-0000-0000</div>
-      <div class="hud-glyph" id="audio-btn" onclick="toggleAudio()">8D ДЫБЫС • ҚОСУ</div>
+      <div class="hud-glyph" id="user-passport-badge">BO-0000-0000</div>
+      <div class="hud-glyph" id="audio-btn">8D ДЫБЫС • ҚОСУ</div>
     </header>
-
     <div class="quantum-web-container" id="quantum-web">
-      <div class="central-hologram" onclick="switchView('crystal-view')">
-        <span>ERUDITE<br>ӨЗЕК</span>
-      </div>
+      <div class="central-hologram" id="core-btn"><span>ERUDITE<br>ӨЗЕК</span></div>
     </div>
-
     <nav class="hud-bottom">
-      <div class="laser-link" onclick="switchView('crystal-view')">✦ САНА КРИСТАЛЫ</div>
-      <div class="laser-link" onclick="switchView('arena-view')">✦ ҒАЛАМДЫҚ АРЕНА</div>
+      <div class="laser-link" id="crystal-nav-btn">✦ САНА КРИСТАЛЫ</div>
+      <div class="laser-link" id="arena-nav-btn">✦ ҒАЛАМДЫҚ АРЕНА</div>
     </nav>
   </section>
 
   <section id="subject-view" class="overlay-dimension">
     <div class="dim-header">
-      <div>
-        <div class="dim-tag" id="sub-category">БАҒЫТ</div>
-        <h2 class="dim-title" id="sub-title">Пән атауы</h2>
-      </div>
+      <div><div class="dim-tag" id="sub-category">БАҒЫТ</div><h2 class="dim-title" id="sub-title">Пән</h2></div>
       <div class="close-hex" onclick="closeOverlay()">✕</div>
     </div>
-
     <div class="vr-mentor-box">
-      <div class="vr-avatar-frame">
-        <img id="vr-mentor-img" src="mentor_vr.png" alt="VR Тәлімгер" onerror="this.style.display='none'" />
-        <div class="vr-visor-line"></div>
-      </div>
-      <div class="vr-speech" id="vr-mentor-text">
-        Сәлем! Мен сенің VR-тәлімгеріңмін. Бүгінгі сабақты бастайық немесе есептің фотосын жүкте — мен бірден түсіндіріп беремін.
-      </div>
+      <div class="vr-avatar-frame"><img src="mentor_vr.png" alt="" onerror="this.style.display='none'" /></div>
+      <div class="vr-speech" id="vr-mentor-text">Сәлем! Мен сенің VR-тәлімгеріңмін.</div>
     </div>
-
-    <div class="glass-grid">
-      <div class="cyan-glass-card" onclick="openLessonFeed()">
-        <div class="card-head">1. Білім Порталы • Авторлық Сабақтар</div>
-        <div class="card-desc" id="lesson-preview">Жүктелген сабақтар мен бейне-түсіндірмелерді ашу</div>
-      </div>
-
-      <div class="cyan-glass-card" onclick="document.getElementById('photo-scan-input').click()">
-        <div class="card-head">2. Фото-Сканер ИИ (VR Көзілдірік)</div>
-        <div class="card-desc">Дәптер немесе кітап бетін суретке түсіріп жүкте — ИИ бірден талдайды</div>
-        <input type="file" id="photo-scan-input" accept="image/*" hidden onchange="scanHomeworkPhoto(event)" />
-      </div>
-
-      <div class="cyan-glass-card" onclick="triggerLab()">
-        <div class="card-head">3. Кванттық 3D-Зертхана</div>
-        <div class="card-desc" id="lab-preview">Тақырып бойынша виртуалды тәжірибе жасау</div>
-      </div>
-
-      <div class="cyan-glass-card" onclick="triggerCouncil()">
-        <div class="card-head">4. Ұлылар Кеңесі</div>
-        <div class="card-desc">Даналар голограммасымен таза қазақ тілінде тірі сұхбат</div>
-      </div>
-    </div>
-
-    <div id="lessons-container" class="lessons-drawer"></div>
-  </section>
-
-  <section id="crystal-view" class="overlay-dimension">
-    <div class="dim-header">
-      <h2 class="dim-title">Сана Кристалы • Паспорт</h2>
-      <div class="close-hex" onclick="closeOverlay()">✕</div>
-    </div>
-
-    <div class="crystal-hologram"></div>
-    <div class="passport-center">
-      <div class="passport-num" id="crystal-id-text">BO-8841-9021</div>
-      <div class="energy-status">Тамыр мен Болашақ Энергиясы: <span id="energy-counter">100</span></div>
-    </div>
-
-    <div class="cyan-glass-card">
-      <div class="card-head">Жұлдызды Одақ — Достар Желісі</div>
-      <div class="card-desc">Досыңның ID кодын енгізіп, жарық сәуле арқылы бірігіңіз:</div>
-      <div class="ally-row">
-        <input type="text" id="ally-code-input" class="cyan-input" placeholder="BO-XXXX-XXXX" />
-        <button class="cyan-btn" onclick="addAlly()">Қосу</button>
-      </div>
-      <div id="ally-list" class="ally-list">
-        <div>✦ BO-7741-4920 • Қордай ауданы (Белсенді)</div>
-      </div>
-    </div>
-
-    <div class="cyan-glass-card">
-      <div class="card-head">Ұрпақтар Капсуласы — Болашаққа Хат</div>
-      <input type="text" id="capsule-input" class="cyan-input" placeholder="Болашақ ұрпаққа хатыңыз..." />
-      <button class="cyan-btn" style="margin-top:8px; width:100%;" onclick="sealCapsule()">Крипто-кілтпен бекіту</button>
-    </div>
-  </section>
-
-  <section id="arena-view" class="overlay-dimension">
-    <div class="dim-header">
-      <h2 class="dim-title">Ғаламдық Арена</h2>
-      <div class="close-hex" onclick="closeOverlay()">✕</div>
-    </div>
-
-    <div class="kordai-dome-visual">
-      <div class="dome-shield"></div>
-      <div class="dome-label">ҚОРДАЙ АУДАНЫНЫҢ ҰЛЫ ЖАРЫҚ КҮМБЕЗІ • 98.9%</div>
-    </div>
-
-    <div class="glass-grid">
-      <div class="cyan-glass-card">
-        <div class="card-head">1. Оқушы → 2. Сынып</div>
-        <div class="card-desc">Жаратушы деңгейі • 9 «А» Квант тобы</div>
-      </div>
-      <div class="cyan-glass-card">
-        <div class="card-head">3. Мектеп → 4. Қордай / Қазақстан</div>
-        <div class="card-desc">Аудан мектептерінің интеллектуалды энергия өрісі</div>
-      </div>
-      <div class="cyan-glass-card" onclick="addEnergy(50, 'Қордай ауданының жарық күмбезіне +50 энергия қосылды!')">
-        <div class="card-head">Ғаламдық Дағдарыс Симуляторы (+50 Энергия)</div>
-        <div class="card-desc">Орталық Азия су қорын сақтау және жасыл энергия миссиясы</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="admin-view" class="overlay-dimension">
-    <div class="dim-header">
-      <h2 class="dim-title">Архитектор Пункті • Сабақ Жүктеу</h2>
-      <div class="close-hex" onclick="closeOverlay()">✕</div>
-    </div>
-
-    <div class="cyan-glass-card">
-      <div class="card-head">Жаңа авторлық сабақ қосу</div>
-      <select id="admin-subject-select" class="cyan-input" style="margin-top:8px;"></select>
-      <input type="text" id="admin-lesson-title" class="cyan-input" style="margin-top:8px;" placeholder="Сабақтың тақырыбы..." />
-      <textarea id="admin-lesson-body" class="cyan-input" style="margin-top:8px; height:90px;" placeholder="VR-тәлімгер түсіндіретін сабақ мәтіні немесе сілтеме..."></textarea>
-      <button class="cyan-btn" style="margin-top:10px; width:100%;" onclick="publishLesson()">Сабақты жариялау</button>
-    </div>
-  </section>
-
-  <script src="app.js"></script>
-</body>
-</html>
-
+    <div class="cyan-glass-card" onclick="openLessonFeed()"><div class="card-head">1. Білім Порталы • Авторлық Сабақтар</div><div class="card-desc">Жүктелген сабақтарды ашу</div></div>
