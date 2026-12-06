@@ -1,93 +1,387 @@
 <!DOCTYPE html>
-<html lang="kk" class="notranslate" translate="no">
+<html lang="kk">
 <head>
-<meta charset="UTF-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ERUDITE</title>
-<style>
-:root{--c:#38e8ff;--cs:#7ceeff;--cg:rgba(14,165,233,.14);--cb:rgba(56,232,255,.4);--g:#e6c87a;--gb:rgba(230,200,122,.42)}
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;font-family:sans-serif}
-body{background:radial-gradient(circle at 50% 45%,#061b3a 0%,#020611 85%);color:#e8f8ff;height:100vh;width:100vw;overflow:hidden}
-#architect-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:.4;z-index:1;pointer-events:none}
-.screen{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:42px 18px}
-.screen.active{display:flex}
-.brand{font-size:17px;letter-spacing:8px;font-weight:700;color:var(--cs);text-shadow:0 0 18px var(--cb);z-index:30;cursor:pointer}
-.portal{width:230px;height:230px;position:relative;display:flex;align-items:center;justify-content:center;z-index:30;cursor:pointer}
-.hex{position:absolute;clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);background:var(--cg);pointer-events:none}
-.h1{width:100%;height:100%;border:1.5px solid var(--cb);animation:rot 18s linear infinite}
-.h2{width:74%;height:74%;border:1px solid var(--gb);animation:rev 12s linear infinite}
-.core{z-index:35;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,rgba(56,232,255,.35),rgba(14,165,233,.1));border:1.5px solid var(--cb);box-shadow:0 0 28px var(--cb);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;color:#fff}
-.quote{text-align:center;max-width:340px;font-size:14px;line-height:1.5;color:#d6f7ff}
-.bar{width:100%;display:flex;justify-content:space-between;z-index:20}
-.pill{padding:9px 14px;background:var(--cg);border:1px solid var(--cb);border-radius:12px;font-size:11px;letter-spacing:1px;color:var(--cs);cursor:pointer}
-.web{position:relative;width:94vw;height:94vw;max-width:450px;max-height:450px}
-.center-hex{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:82px;height:82px;clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);background:linear-gradient(145deg,rgba(56,232,255,.28),rgba(230,200,122,.18));display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-weight:800;color:#fff;z-index:10;cursor:pointer}
-.facet{position:absolute;transform:translate(-50%,-50%);width:68px;height:76px;clip-path:polygon(50% 0%,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%);background:linear-gradient(145deg,rgba(56,232,255,.2),rgba(14,165,233,.08));display:flex;align-items:center;justify-content:center;padding:5px;text-align:center;font-size:8.5px;line-height:1.15;font-weight:600;color:#fff;z-index:12;cursor:pointer}
-.facet.g{background:linear-gradient(145deg,rgba(230,200,122,.2),rgba(56,232,255,.12))}
-.dim{position:fixed;inset:0;z-index:40;background:rgba(2,6,17,.97);padding:22px 16px 34px;display:none;flex-direction:column;overflow-y:auto}
-.dim.open{display:flex}
-.dh{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--cb)}
-.xbtn{width:36px;height:36px;border-radius:50%;background:rgba(56,232,255,.2);color:var(--cs);display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
-.vr{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:12px;background:rgba(56,232,255,.12);border-left:3px solid var(--c);border-radius:8px;font-size:12.5px;line-height:1.4}
-.card{background:var(--cg);border:1px solid var(--cb);border-radius:14px;padding:13px 15px;margin-bottom:10px;cursor:pointer}
-.ch{font-size:14px;font-weight:700;color:var(--cs);margin-bottom:4px}
-.cd{font-size:12px;color:#b8e6f5;line-height:1.35}
-.inp{width:100%;padding:10px;background:rgba(4,22,48,.85);border:1px solid var(--cb);border-radius:10px;color:#fff;font-size:13px;margin-top:8px}
-.btn{padding:10px 14px;background:rgba(56,232,255,.25);border:1px solid var(--cb);border-radius:10px;color:#fff;font-size:12px;font-weight:700;margin-top:8px;cursor:pointer}
-.fx{padding:16px;margin:8px 0 12px;border-radius:12px;border:1px solid var(--cb);background:rgba(56,232,255,.15);text-align:center;font-size:11.5px;font-weight:700;color:#fff}
-@keyframes rot{to{transform:rotate(360deg)}}@keyframes rev{to{transform:rotate(-360deg)}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ERUDITE • Болашақ Порталы</title>
+    <style>
+        /* ================= НЕГІЗГІ СТИЛЬДЕР (Cyan Hologram Glass) ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #050a14;
+            color: #e0f7fa;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Фондық видео (заглушка) */
+        #bg-video {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.3;
+            filter: blur(8px) brightness(0.4);
+        }
+
+        /* Кванттық тор (фон) */
+        .quantum-grid {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(0deg, transparent 49%, rgba(0, 255, 255, 0.03) 50%, transparent 51%),
+                linear-gradient(90deg, transparent 49%, rgba(0, 255, 255, 0.03) 50%, transparent 51%);
+            background-size: 40px 40px, 80px 80px, 80px 80px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Экрандар */
+        .screen {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* ================= 1-ЭКРАН: НЕЙРО-ПОРТАЛ ================= */
+        .erudite-logo {
+            font-size: 2rem;
+            letter-spacing: 8px;
+            font-weight: 300;
+            color: #00ffff;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+            margin-bottom: 40px;
+            text-align: center;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        .portal-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .portal-container:active {
+            transform: scale(0.95);
+        }
+
+        /* Алтыбұрышты пішіндер */
+        .hex-layer {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: rgba(0, 150, 255, 0.1);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            border: 2px solid rgba(0, 255, 255, 0.4);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2) inset;
+            animation: rotateHex 12s linear infinite;
+        }
+
+        .hex-layer:nth-child(2) {
+            width: 80%; height: 80%;
+            background: rgba(0, 200, 255, 0.15);
+            animation-direction: reverse;
+            animation-duration: 8s;
+        }
+
+        .hex-layer:nth-child(3) {
+            width: 60%; height: 60%;
+            background: rgba(0, 255, 255, 0.05);
+            animation-duration: 6s;
+        }
+
+        /* Портал ішіндегі мәтін */
+        .portal-text {
+            position: relative;
+            z-index: 10;
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-align: center;
+            text-shadow: 0 0 10px #00ffff;
+            letter-spacing: 2px;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .portal-line {
+            position: absolute;
+            bottom: -20px;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            box-shadow: 0 0 15px #00ffff;
+            animation: scanLine 2s ease-in-out infinite;
+        }
+
+        /* Цитата */
+        .quote {
+            position: absolute;
+            bottom: 40px;
+            width: 90%;
+            text-align: center;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #a0e0ff;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+            line-height: 1.5;
+        }
+
+        /* ================= 2-ЭКРАН: КВАНТТЫҚ ПАУТИНА ================= */
+        .web-header {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .passport-badge {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+            margin-top: 10px;
+        }
+
+        .web-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 90%;
+            max-width: 600px;
+            margin-top: 60px;
+            z-index: 5;
+        }
+
+        /* 15 грань */
+        .facet {
+            aspect-ratio: 1;
+            background: rgba(0, 150, 255, 0.1);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #e0f7fa;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .facet:active {
+            transform: scale(0.9);
+            background: rgba(0, 255, 255, 0.3);
+        }
+
+        /* Ұлттық Тамыр (Алтын реңк) */
+        .facet.national {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: rgba(255, 215, 0, 0.4);
+            color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2) inset;
+        }
+
+        /* Болашақ Технологиясы (Көк) */
+        .facet.future {
+            background: rgba(0, 200, 255, 0.1);
+            border-color: rgba(0, 255, 255, 0.5);
+            color: #00ffff;
+        }
+
+        .web-footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .nav-btn:active {
+            background: rgba(0, 255, 255, 0.3);
+        }
+
+        /* ================= АНИМАЦИЯЛАР ================= */
+        @keyframes rotateHex {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes scanLine {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-20px); opacity: 0; }
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 10px rgba(0, 255, 255, 0.3); }
+            100% { text-shadow: 0 0 25px rgba(0, 255, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.4); }
+        }
+    </style>
 </head>
 <body>
-<video id="architect-video" src="architect.mp4" autoplay loop muted playsinline></video>
-<audio id="space-audio" src="space8d.mp3" loop></audio>
 
-<section id="s1" class="screen active">
-  <div class="brand" id="adm-btn">ERUDITE</div>
-  <div class="portal" onclick="goSpace()"><div class="hex h1"></div><div class="hex h2"></div><div class="core">ПОРТАЛҒА<br>КІРУ</div></div>
-  <div class="quote">«Есіңде болсын: бұл жай ғана тарих емес...<br>бұл — біздің болашағымыз!»</div>
-</section>
+    <!-- Фондық бейне (архитектор) -->
+    <video id="bg-video" autoplay loop muted playsinline>
+        <source src="architect.mp4" type="video/mp4">
+        <!-- Егер видео болмаса, фон қараңғы болып қалады -->
+    </video>
+    
+    <!-- Кванттық тор (фон) -->
+    <div class="quantum-grid"></div>
 
-<section id="s2" class="screen">
-  <div class="bar"><div class="pill" id="pid" onclick="openD('d-cry')">BO-0000-0000</div><div class="pill" id="aud" onclick="togA()">8D ДЫБЫС • ҚОСУ</div></div>
-  <div class="web" id="web"><div class="center-hex" onclick="openD('d-cry')">ERUDITE<br>ӨЗЕК</div></div>
-  <div class="bar"><div class="pill" onclick="openD('d-cry')">✦ САНА КРИСТАЛЫ</div><div class="pill" onclick="openD('d-are')">✦ ҒАЛАМДЫҚ АРЕНА</div></div>
-</section>
+    <!-- ================= 1-ЭКРАН: НЕЙРО-ПОРТАЛ ================= -->
+    <div id="screen-portal" class="screen active">
+        <div class="erudite-logo">ERUDITE</div>
+        
+        <div class="portal-container" id="enterPortalBtn">
+            <div class="hex-layer"></div>
+            <div class="hex-layer"></div>
+            <div class="hex-layer"></div>
+            <div class="portal-text">ПОРТАЛҒА<br>КІРУ</div>
+            <div class="portal-line"></div>
+        </div>
 
-<section id="d-sub" class="dim">
-  <div class="dh"><div><div id="scat" style="font-size:10px;color:var(--g)">БАҒЫТ</div><h2 id="stitle" style="font-size:18px;color:var(--cs)">Пән</h2></div><div class="xbtn" onclick="cls()">✕</div></div>
-  <div class="vr"><div id="vrtxt">Сәлем! Мен сенің VR-тәлімгеріңмін.</div></div>
-  <div class="card" onclick="showL()"><div class="ch">1. Білім Порталы • Авторлық Сабақтар</div><div class="cd">Жүктелген сабақтарды ашу</div></div>
-  <div class="card" onclick="document.getElementById('fscan').click()"><div class="ch">2. Фото-Сканер ИИ (VR Көзілдірік)</div><div class="cd">Тапсырма фотосын жүкте — ИИ бірден талдайды</div><input type="file" id="fscan" accept="image/*" hidden onchange="scanF(event)"></div>
-  <div class="card" onclick="runLab()"><div class="ch">3. Кванттық 3D-Зертхана</div><div class="cd" id="slab">Виртуалды тәжірибе жасау</div></div>
-  <div class="card" onclick="runCnc()"><div class="ch">4. Ұлылар Кеңесі</div><div class="cd">Даналар голограммасымен тірі сұхбат</div></div>
-  <div id="sbox"></div>
-</section>
+        <div class="quote">
+            «Есіңде болсын: бұл жай ғана тарих емес...<br>бұл — біздің болашағымыз!»
+        </div>
+    </div>
 
-<section id="d-cry" class="dim">
-  <div class="dh"><h2 style="font-size:18px;color:var(--cs)">Сана Кристалы • Паспорт</h2><div class="xbtn" onclick="cls()">✕</div></div>
-  <div style="text-align:center;margin-bottom:14px"><div id="cid" style="font-size:18px;font-weight:800;letter-spacing:3px;color:var(--g)">BO-8841-9021</div><div style="font-size:13px;margin-top:4px">Энергия: <span id="en">100</span></div></div>
-  <div class="card"><div class="ch">Жұлдызды Одақ — Достар Желісі</div><input id="ainp" class="inp" placeholder="BO-XXXX-XXXX"><button class="btn" onclick="addA()">Қосу</button><div id="alist" style="margin-top:8px;font-size:12px;color:var(--g)"><div>✦ BO-7741-4920 • Қордай ауданы</div></div></div>
-  <div class="card"><div class="ch">Ұрпақтар Капсуласы</div><input id="cinp" class="inp" placeholder="Болашақ ұрпаққа хатыңыз..."><button class="btn" style="width:100%" onclick="sealC()">Крипто-кілтпен бекіту</button></div>
-  <div id="gbox"></div>
-</section>
+    <!-- ================= 2-ЭКРАН: КВАНТТЫҚ ПАУТИНА ================= -->
+    <div id="screen-web" class="screen">
+        <div class="web-header">
+            <div class="erudite-logo" style="font-size: 1.5rem; margin-bottom: 5px;">ERUDITE</div>
+            <div class="passport-badge" id="passportDisplay">ID: BO-0000-0000</div>
+        </div>
 
-<section id="d-are" class="dim">
-  <div class="dh"><h2 style="font-size:18px;color:var(--cs)">Ғаламдық Арена</h2><div class="xbtn" onclick="cls()">✕</div></div>
-  <div class="fx" style="color:var(--cs)">ҚОРДАЙ АУДАНЫНЫҢ ҰЛЫ ЖАРЫҚ КҮМБЕЗІ • 98.9%</div>
-  <div class="card"><div class="ch">1. Оқушы → 2. Сынып</div><div class="cd">Жаратушы деңгейі • 9 «А» Квант тобы</div></div>
-  <div class="card"><div class="ch">3. Мектеп → 4. Қордай / Қазақстан</div><div class="cd">Аудан мектептерінің интеллектуалды энергия өрісі</div></div>
-  <div class="card" onclick="addE(50,'Қордай ауданына +50 энергия қосылды!')"><div class="ch">Ғаламдық Дағдарыс Симуляторы (+50 Энергия)</div><div class="cd">Орталық Азия су қорын сақтау миссиясы</div></div>
-</section>
+        <!-- 15 шестиугольных граней -->
+        <div class="web-grid">
+            <!-- 5 Ұлттық Тамыр -->
+            <div class="facet national" onclick="alert('Ұлттық Тамыр: Тарих')">Тарих</div>
+            <div class="facet national" onclick="alert('Ұлттық Тамыр: Әдебиет')">Әдебиет</div>
+            <div class="facet national" onclick="alert('Ұлттық Тамыр: Тіл')">Тіл</div>
+            <div class="facet national" onclick="alert('Ұлттық Тамыр: Мәдениет')">Мәдениет</div>
+            <div class="facet national" onclick="alert('Ұлттық Тамыр: Дәстүр')">Дәстүр</div>
+            
+            <!-- 10 Болашақ Технологиясы -->
+            <div class="facet future" onclick="alert('Болашақ: Математика')">Математика</div>
+            <div class="facet future" onclick="alert('Болашақ: Физика')">Физика</div>
+            <div class="facet future" onclick="alert('Болашақ: Информатика')">Информатика</div>
+            <div class="facet future" onclick="alert('Болашақ: Химия')">Химия</div>
+            <div class="facet future" onclick="alert('Болашақ: Биология')">Биология</div>
+            <div class="facet future" onclick="alert('Болашақ: География')">География</div>
+            <div class="facet future" onclick="alert('Болашақ: Ағылшын тілі')">Ағылшын тілі</div>
+            <div class="facet future" onclick="alert('Болашақ: Робототехника')">Робототехника</div>
+            <div class="facet future" onclick="alert('Болашақ: ЖИ негіздері')">ЖИ негіздері</div>
+            <div class="facet future" onclick="alert('Болашақ: Экология')">Экология</div>
+        </div>
 
-<section id="d-adm" class="dim">
-  <div class="dh"><h2 style="font-size:18px;color:var(--cs)">Архитектор Пункті</h2><div class="xbtn" onclick="cls()">✕</div></div>
-  <div class="card"><div class="ch">Жаңа авторлық сабақ қосу</div><select id="asel" class="inp"></select><input id="atitle" class="inp" placeholder="Сабақтың тақырыбы..."><textarea id="abody" class="inp" style="height:80px" placeholder="Сабақ мәтіні..."></textarea><button class="btn" style="width:100%" onclick="pubL()">Сабақты жариялау</button></div>
-</section>
+        <div class="web-footer">
+            <button class="nav-btn" onclick="alert('Сана Кристалы (Жақында)')">Сана Кристалы</button>
+            <button class="nav-btn" onclick="alert('Ғаламдық Арена (Жақында)')">Ғаламдық Арена</button>
+        </div>
+    </div>
 
-<script>
-const subs=[
-{id:'history',n:'Қазақстан тарихы',c:'ҰЛТТЫҚ ТАМЫР',g:1,l:'Ұлы Дала өркениетінің 3D-реконструкциясы.',t:[{t:'Нейро-Телепортация',f:'Керей мен Жәнібек ордасы 360° ашылды'},{t:'Рухани Компас',f:'Көшбасшылық матрицасы іске қосылды'}]},
-{id:'kazakh',n:'Қазақ тілі мен шешендік',c:'ҰЛТТЫҚ ТАМЫР',g:1,l:'Билер сөзі мен дауыстық резонанс.',t:[{t:'Дауыстық Синтезатор',f:'4 тілге синхронды аударма'},{t:'Күй мен Ғарыш Резонансы',f:'Домбыра жиілігі жарыққа айналды'}]},
-{id:'religion',n:'Дінтану және руханият',c:'ҰЛТТЫҚ ТАМЫР',g:1,l:'Рухани құндылықтар алаңы.',t:[{t:'Рухани Компас',f:'Рухани тепе-теңдік өрісі белсенді'}]},
-{id:'family',n:'Отбасы және Жеті ата',c:'ҰЛТТЫҚ ТАМЫР',g:1,l:'3D-Шежіре ағашын құрастыру.',t:[{t:'Жеті Ата 3D Шежіресі',f:'7 атадан 7 ұрпаққа дейінгі ағаш тұрғызылды'}]},
-{id:'eco',n:'Табиғат пен Эко-қорғау',c:'ҰЛТТЫҚ ТАМЫР',g:1,l:'Қордай табиғатының био-мониторингі.',t:[{t:'Жер-Ана Био-Сенсоры',f:'Қордай өзендері мен ауасы сканерленуде'},{t:'Автономды Дрондар',f:'Эко-дрон маршруты іске қосылды'}]},
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // ====== БАСТАПҚЫ ФУНКЦИЯЛАР ======
+        
+        // 1. Паспорт ID генерациясы (BO-XXXX-XXXX)
+        function generatePassport() {
+            const digits = '0123456789';
+            let p1 = '', p2 = '';
+            for (let i = 0; i < 4; i++) p1 += digits[Math.floor(Math.random() * 10)];
+            for (let i = 0; i < 4; i++) p2 += digits[Math.floor(Math.random() * 10)];
+            return `BO-${p1}-${p2}`;
+        }
+
+        // 2. Экрандарды ауыстыру
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // 3. Порталға кіру (Кнопка басылғанда)
+        function enterPortal() {
+            // Паспортты генерациялау
+            const newPassport = generatePassport();
+            document.getElementById('passportDisplay').innerText = `ID: ${newPassport}`;
+            
+            // 8D аудионы ойнатуға тырысу (егер файл болса)
+            try {
+                const audio = new Audio('space8d.mp3');
+                audio.volume = 0.5;
+                audio.play().catch(e => console.log("Аудио файл табылмады, өткізіп жіберу"));
+            } catch(e) {}
+
+            // Экранды ауыстыру
+            switchScreen('screen-web');
+        }
+
+        // ====== ОҚИҒАЛАРДЫ БАЙЛАНЫСТЫРУ ======
+        
+        // Порталға кіру батырмасын басу
+        document.addEventListener('DOMContentLoaded', () => {
+            const enterBtn = document.getElementById('enterPortalBtn');
+            if (enterBtn) {
+                enterBtn.addEventListener('click', enterPortal);
+            }
+        });
+    </script>
+</body>
+</html>
