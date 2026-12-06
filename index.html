@@ -1,1 +1,170 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ERUDITE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="quantum-canvas"></canvas>
+
+  <video id="architect-video" src="architect.mp4" autoplay loop muted playsinline></video>
+  <audio id="space-audio" src="space8d.mp3" loop></audio>
+
+  <section id="portal-screen" class="screen active">
+    <div class="holo-brand" id="secret-admin-trigger">ERUDITE</div>
+
+    <div class="portal-scanner" onclick="enterUniverse()">
+      <div class="hex-ring outer-hex"></div>
+      <div class="hex-ring inner-hex"></div>
+      <div class="scan-beam"></div>
+      <div class="core-trigger">ПОРТАЛҒА<br>КІРУ</div>
+    </div>
+
+    <div class="portal-quote">
+      «Есіңде болсын: бұл жай ғана тарих емес...<br>бұл — біздің болашағымыз!»
+    </div>
+  </section>
+
+  <section id="universe-screen" class="screen">
+    <header class="hud-top">
+      <div class="hud-glyph" id="user-passport-badge" onclick="switchView('crystal-view')">BO-0000-0000</div>
+      <div class="hud-glyph" id="audio-btn" onclick="toggleAudio()">8D ДЫБЫС • ҚОСУ</div>
+    </header>
+
+    <div class="quantum-web-container" id="quantum-web">
+      <div class="central-hologram" onclick="switchView('crystal-view')">
+        <span>ERUDITE<br>ӨЗЕК</span>
+      </div>
+    </div>
+
+    <nav class="hud-bottom">
+      <div class="laser-link" onclick="switchView('crystal-view')">✦ САНА КРИСТАЛЫ</div>
+      <div class="laser-link" onclick="switchView('arena-view')">✦ ҒАЛАМДЫҚ АРЕНА</div>
+    </nav>
+  </section>
+
+  <section id="subject-view" class="overlay-dimension">
+    <div class="dim-header">
+      <div>
+        <div class="dim-tag" id="sub-category">БАҒЫТ</div>
+        <h2 class="dim-title" id="sub-title">Пән атауы</h2>
+      </div>
+      <div class="close-hex" onclick="closeOverlay()">✕</div>
+    </div>
+
+    <div class="vr-mentor-box">
+      <div class="vr-avatar-frame">
+        <img id="vr-mentor-img" src="mentor_vr.png" alt="VR Тәлімгер" onerror="this.style.display='none'" />
+        <div class="vr-visor-line"></div>
+      </div>
+      <div class="vr-speech" id="vr-mentor-text">
+        Сәлем! Мен сенің VR-тәлімгеріңмін. Бүгінгі сабақты бастайық немесе есептің фотосын жүкте — мен бірден түсіндіріп беремін.
+      </div>
+    </div>
+
+    <div class="glass-grid">
+      <div class="cyan-glass-card" onclick="openLessonFeed()">
+        <div class="card-head">1. Білім Порталы • Авторлық Сабақтар</div>
+        <div class="card-desc" id="lesson-preview">Жүктелген сабақтар мен бейне-түсіндірмелерді ашу</div>
+      </div>
+
+      <div class="cyan-glass-card" onclick="document.getElementById('photo-scan-input').click()">
+        <div class="card-head">2. Фото-Сканер ИИ (VR Көзілдірік)</div>
+        <div class="card-desc">Дәптер немесе кітап бетін суретке түсіріп жүкте — ИИ бірден талдайды</div>
+        <input type="file" id="photo-scan-input" accept="image/*" hidden onchange="scanHomeworkPhoto(event)" />
+      </div>
+
+      <div class="cyan-glass-card" onclick="triggerLab()">
+        <div class="card-head">3. Кванттық 3D-Зертхана</div>
+        <div class="card-desc" id="lab-preview">Тақырып бойынша виртуалды тәжірибе жасау</div>
+      </div>
+
+      <div class="cyan-glass-card" onclick="triggerCouncil()">
+        <div class="card-head">4. Ұлылар Кеңесі</div>
+        <div class="card-desc">Даналар голограммасымен таза қазақ тілінде тірі сұхбат</div>
+      </div>
+    </div>
+
+    <div id="lessons-container" class="lessons-drawer"></div>
+  </section>
+
+  <section id="crystal-view" class="overlay-dimension">
+    <div class="dim-header">
+      <h2 class="dim-title">Сана Кристалы • Паспорт</h2>
+      <div class="close-hex" onclick="closeOverlay()">✕</div>
+    </div>
+
+    <div class="crystal-hologram"></div>
+    <div class="passport-center">
+      <div class="passport-num" id="crystal-id-text">BO-8841-9021</div>
+      <div class="energy-status">Тамыр мен Болашақ Энергиясы: <span id="energy-counter">100</span></div>
+    </div>
+
+    <div class="cyan-glass-card">
+      <div class="card-head">Жұлдызды Одақ — Достар Желісі</div>
+      <div class="card-desc">Досыңның ID кодын енгізіп, жарық сәуле арқылы бірігіңіз:</div>
+      <div class="ally-row">
+        <input type="text" id="ally-code-input" class="cyan-input" placeholder="BO-XXXX-XXXX" />
+        <button class="cyan-btn" onclick="addAlly()">Қосу</button>
+      </div>
+      <div id="ally-list" class="ally-list">
+        <div>✦ BO-7741-4920 • Қордай ауданы (Белсенді)</div>
+      </div>
+    </div>
+
+    <div class="cyan-glass-card">
+      <div class="card-head">Ұрпақтар Капсуласы — Болашаққа Хат</div>
+      <input type="text" id="capsule-input" class="cyan-input" placeholder="Болашақ ұрпаққа хатыңыз..." />
+      <button class="cyan-btn" style="margin-top:8px; width:100%;" onclick="sealCapsule()">Крипто-кілтпен бекіту</button>
+    </div>
+  </section>
+
+  <section id="arena-view" class="overlay-dimension">
+    <div class="dim-header">
+      <h2 class="dim-title">Ғаламдық Арена</h2>
+      <div class="close-hex" onclick="closeOverlay()">✕</div>
+    </div>
+
+    <div class="kordai-dome-visual">
+      <div class="dome-shield"></div>
+      <div class="dome-label">ҚОРДАЙ АУДАНЫНЫҢ ҰЛЫ ЖАРЫҚ КҮМБЕЗІ • 98.9%</div>
+    </div>
+
+    <div class="glass-grid">
+      <div class="cyan-glass-card">
+        <div class="card-head">1. Оқушы → 2. Сынып</div>
+        <div class="card-desc">Жаратушы деңгейі • 9 «А» Квант тобы</div>
+      </div>
+      <div class="cyan-glass-card">
+        <div class="card-head">3. Мектеп → 4. Қордай / Қазақстан</div>
+        <div class="card-desc">Аудан мектептерінің интеллектуалды энергия өрісі</div>
+      </div>
+      <div class="cyan-glass-card" onclick="addEnergy(50, 'Қордай ауданының жарық күмбезіне +50 энергия қосылды!')">
+        <div class="card-head">Ғаламдық Дағдарыс Симуляторы (+50 Энергия)</div>
+        <div class="card-desc">Орталық Азия су қорын сақтау және жасыл энергия миссиясы</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admin-view" class="overlay-dimension">
+    <div class="dim-header">
+      <h2 class="dim-title">Архитектор Пункті • Сабақ Жүктеу</h2>
+      <div class="close-hex" onclick="closeOverlay()">✕</div>
+    </div>
+
+    <div class="cyan-glass-card">
+      <div class="card-head">Жаңа авторлық сабақ қосу</div>
+      <select id="admin-subject-select" class="cyan-input" style="margin-top:8px;"></select>
+      <input type="text" id="admin-lesson-title" class="cyan-input" style="margin-top:8px;" placeholder="Сабақтың тақырыбы..." />
+      <textarea id="admin-lesson-body" class="cyan-input" style="margin-top:8px; height:90px;" placeholder="VR-тәлімгер түсіндіретін сабақ мәтіні немесе сілтеме..."></textarea>
+      <button class="cyan-btn" style="margin-top:10px; width:100%;" onclick="publishLesson()">Сабақты жариялау</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
 
