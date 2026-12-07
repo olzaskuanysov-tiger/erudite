@@ -307,22 +307,26 @@
 
         // === 8. ВХОД ===
         function enterPortal() {
-            document.getElementById('passportDisplay').innerText = generatePassport();
-            const portal = document.getElementById('enterPortalBtn');
-            portal.classList.add('warp-jump');
-            
-            setTimeout(() => {
-                switchScreen('screen-web');
-                portal.classList.remove('warp-jump');
-                if (sphere.children.length === 0) createGalaxy();
-                
-                // Появление голограммы
-                setTimeout(() => {
-                    mentorHologram.classList.add('active');
-                    if (isSoundOn) speakMentor("Сен келдің. Мен сені күтіп тұрмын. Қай пәннен бастаймыз?");
-                }, 1000);
-            }, 500);
-        }
+    document.getElementById('passportDisplay').innerText = generatePassport();
+    
+    const portal = document.getElementById('enterPortalBtn');
+    // Применяем анимацию напрямую
+    portal.style.animation = 'warp 0.5s ease-in-out forwards';
+
+    setTimeout(() => {
+        switchScreen('screen-web');
+        // Убираем анимацию, чтобы кнопка не исчезла навсегда
+        portal.style.animation = ''; 
+        
+        if (sphere.children.length === 0) createGalaxy();
+        
+        // Появление голограммы
+        setTimeout(() => {
+            mentorHologram.classList.add('active');
+            if (isSoundOn) speakMentor("Сен келдің. Мен сені күтіп тұрмын. Қай пәннен бастаймыз?");
+        }, 1000);
+    }, 500);
+}
 
         window.onload = function() {
             document.getElementById('enterPortalBtn').addEventListener('click', function(e) {
